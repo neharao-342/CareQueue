@@ -1,0 +1,25 @@
+{
+  "name": "appointment-queue-assignment",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.js",
+    "start": "node src/server.js",
+    "test": "node --test tests/unit.test.js tests/display.test.js",
+    "test:integration": "node --test tests/integration.test.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.0.0",
+    "hono": "^4.0.0"
+  },
+  "devDependencies": {
+    "json-api-builder-create-endpoints": "1.7.1"
+  },
+  "optionalDependencies": {
+    "ws": "^8.18.3"
+  }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareQueue | Doctor console</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/doctor.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">+</span> CareQueue</div>
+    <span class="header-label">Registration &amp; doctor console</span>
+  </header>
+  <main class="container">
+    <div class="heading">
+      <div>
+        <p class="eyebrow">APPOINTMENT MANAGEMENT</p>
+        <h1>Patient queue</h1>
+        <p class="muted">Register patients and manage consultations.</p>
+      </div>
+      <div class="heading-actions">
+        <a class="secondary button-link" href="/display" target="_blank" rel="noopener">Open waiting-room display &#8599;</a>
+        <button id="refresh" type="button" class="secondary">Refresh queue</button>
+      </div>
+    </div>
+
+    <div class="overview">
+      <section class="card stats" aria-label="Queue summary">
+        <div class="stat"><span>Waiting</span><strong id="waiting-count">&mdash;</strong></div>
+        <div class="stat"><span>Called</span><strong id="called-count">&mdash;</strong></div>
+        <div class="stat"><span>Completed</span><strong id="completed-count">&mdash;</strong></div>
+      </section>
+      <section class="card availability-panel" aria-label="Doctor availability">
+        <div class="availability-copy">
+          <p class="eyebrow">DOCTOR AVAILABILITY</p>
+          <h2 id="doctor-status" role="status">Checking...</h2>
+          <p id="availability-message" class="muted">Loading status.</p>
+        </div>
+        <button id="break-button" type="button" class="secondary" disabled>Take a break</button>
+      </section>
+    </div>
+
+    <div class="workspace">
+      <section class="card panel">
+        <h2>Register patient</h2>
+        <p class="muted">An appointment number is assigned automatically.</p>
+        <form id="register-form">
+          <label for="patient-name">Patient name</label>
+          <input id="patient-name" name="patientName" autocomplete="off" placeholder="Enter full name" maxlength="100" required>
+          <label for="mobile-number">Mobile number</label>
+          <input id="mobile-number" name="mobileNumber" type="tel" inputmode="numeric" autocomplete="off" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+          <button type="submit" id="register-button" class="primary">Register patient</button>
+        </form>
+      </section>
+      <section class="card panel current" aria-label="Current appointment">
+        <p class="eyebrow">CURRENTLY CALLED</p>
+        <strong class="token" id="current-number">&mdash;</strong>
+        <h2 id="current-name">No active appointment</h2>
+        <p id="current-message" class="muted">Call a patient whenever you are ready.</p>
+        <div class="current-actions">
+          <button id="call-next" type="button" class="primary" disabled>Call next patient</button>
+          <button id="complete-current" type="button" class="primary" disabled hidden>Complete appointment</button>
+        </div>
+      </section>
+    </div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+    <section class="card panel queue-panel">
+      <div class="queue-heading">
+        <div><h2>Registered appointments</h2><p class="muted">Patients are listed in registration order.</p></div>
+        <p id="sync-status" class="sync-status" role="status">Connecting to queue...</p>
+      </div>
+      <div class="queue-toolbar">
+        <div class="queue-filters" role="group" aria-label="Filter appointments">
+          <button type="button" data-filter="Waiting" aria-pressed="true">Waiting</button>
+          <button type="button" data-filter="Called" aria-pressed="false">Called</button>
+          <button type="button" data-filter="Completed" aria-pressed="false">Completed</button>
+          <button type="button" data-filter="All" aria-pressed="false">All</button>
+        </div>
+        <span class="muted result-count" id="result-count"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Appointment</th><th scope="col">Patient name</th><th scope="col">Mobile number</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+          <tbody id="queue-body"><tr><td colspan="5" class="empty">Loading appointments...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Local assignment demo &middot; Use fictional patient details only.</footer>
+  </main>
+</body>
+</html>

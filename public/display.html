@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareQueue | Waiting-room display</title>
+  <link rel="stylesheet" href="/display.css">
+  <script type="module" src="/display.js"></script>
+</head>
+<body>
+  <header class="display-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">+</span><span>CareQueue <small>WAITING ROOM</small></span></div>
+    <div class="connection" id="connection" role="status"><span class="dot"></span><span id="connection-text">Connecting…</span></div>
+  </header>
+  <main class="display-main">
+    <section id="appointment" class="hero" data-state="idle" aria-label="Current appointment" aria-live="polite" aria-atomic="true">
+      <p id="headline" class="eyebrow">WELCOME</p>
+      <div id="token" class="display-token">—</div>
+      <h1 id="patient-name">Connecting to the queue</h1>
+      <p id="status" class="status">Loading</p>
+      <p id="instruction" class="instruction">Please wait a moment.</p>
+    </section>
+    <aside class="summary" aria-label="Queue summary">
+      <div><span class="caption">Patients waiting</span><strong id="waiting-count">—</strong></div>
+      <div><span class="caption">Last called token</span><strong id="latest">—</strong><span id="latest-status" class="latest-status">No status yet</span></div>
+      <div><span class="caption">Last synchronized</span><strong id="last-sync">—</strong><span class="latest-status">Automatic updates</span></div>
+    </aside>
+    <p id="warning" class="warning" role="alert" hidden>Connection interrupted. The displayed information may be outdated. Reconnecting…</p>
+  </main>
+  <footer class="display-footer">
+    <p>Please remain seated until your appointment is called.</p>
+    <div class="controls"><button id="sound" type="button" aria-pressed="false">Enable chime</button><button id="voice" type="button" aria-pressed="false">Enable voice</button><button id="test-sound" type="button">Test audio</button><button id="fullscreen" type="button">Full screen</button></div>
+    <p id="audio-note" class="audio-note" role="status">Enable chime or voice on each screen to hear new calls.</p>
+  </footer>
+</body>
+</html>

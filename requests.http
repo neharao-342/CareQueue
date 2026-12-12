@@ -1,0 +1,59 @@
+# Optional: open in VS Code with REST Client, or use the PowerShell examples in README.
+@base = http://localhost:3000
+
+### List appointments
+GET {{base}}/api/appointments
+
+### Register a fictional patient
+POST {{base}}/api/appointments
+Content-Type: application/json
+
+{
+  "patientName": "Demo Patient",
+  "mobileNumber": "0000000001"
+}
+
+### Read appointment ID 1
+GET {{base}}/api/appointments/1
+
+### Invalid registration (expect 400)
+POST {{base}}/api/appointments
+Content-Type: application/json
+
+{
+  "patientName": "",
+  "mobileNumber": "123"
+}
+
+### Display-safe summary
+GET http://localhost:3000/api/display
+
+### Call appointment 1 (must be Waiting; complete any existing call first)
+PATCH http://localhost:3000/api/appointments/1/status
+Content-Type: application/json
+
+{"status":"Called"}
+
+### Complete appointment 1
+PATCH http://localhost:3000/api/appointments/1/status
+Content-Type: application/json
+
+{"status":"Completed"}
+
+### Doctor queue including availability
+GET {{base}}/api/doctor/queue
+
+### Take a break (no active Called appointment)
+PATCH {{base}}/api/doctor/status
+Content-Type: application/json
+
+{"doctorStatus":"On Break"}
+
+### Call next waiting appointment (409 while on break or when a call is active)
+POST {{base}}/api/appointments/call-next
+
+### Resume (does not automatically call a patient)
+PATCH {{base}}/api/doctor/status
+Content-Type: application/json
+
+{"doctorStatus":"Available"}

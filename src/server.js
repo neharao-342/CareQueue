@@ -18,7 +18,11 @@ try {
 let realtime;
 const app = createApp(generatedRouter, () => realtime?.broadcast());
 const port = Number(process.env.PORT ?? 3000);
-const server = serve({ fetch: app.fetch, port, hostname: '127.0.0.1' }, info => {
+const server = serve({
+  fetch: app.fetch,
+  port,
+  hostname: process.env.RENDER ? '0.0.0.0' : '127.0.0.1'
+}, info => {
   console.log(`CareQueue doctor:  http://localhost:${info.port}/doctor`);
   console.log(`CareQueue display: http://localhost:${info.port}/display`);
   console.log(WebSocketServer ? 'WebSocket + polling fallback enabled.' : 'HTTP polling enabled.');
